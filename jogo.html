@@ -1,0 +1,68 @@
+@echo off
+echo Criando jogo WHG.B - GTA Style...
+mkdir WHG-GTA\scripts
+
+echo [application] > WHG-GTA\project.godot
+echo config/name="WHG.B - GTA San Andreas Style" >> WHG-GTA\project.godot
+echo run/main_scene="res://main.tscn" >> WHG-GTA\project.godot
+echo config/features=PackedStringArray("4.3") >> WHG-GTA\project.godot
+echo [autoload] >> WHG-GTA\project.godot
+echo Cheat="*res://scripts/cheat.gd" >> WHG-GTA\project.godot
+
+echo extends Node > WHG-GTA\scripts\cheat.gd
+echo var grove_ativo := false >> WHG-GTA\scripts\cheat.gd
+echo var buffer := "" >> WHG-GTA\scripts\cheat.gd
+echo func _input(event): >> WHG-GTA\scripts\cheat.gd
+echo     if event is InputEventKey and event.pressed: >> WHG-GTA\scripts\cheat.gd
+echo         var letra = OS.get_keycode_string(event.keycode) >> WHG-GTA\scripts\cheat.gd
+echo         if letra.length() == 1: >> WHG-GTA\scripts\cheat.gd
+echo             buffer = (buffer + letra).right(5) >> WHG-GTA\scripts\cheat.gd
+echo             if buffer == "GROVE": >> WHG-GTA\scripts\cheat.gd
+echo                 grove_ativo = true >> WHG-GTA\scripts\cheat.gd
+echo                 print("CHEAT ATIVADO! GROVE STREET FOREVER!") >> WHG-GTA\scripts\cheat.gd
+
+echo extends CharacterBody3D > WHG-GTA\scripts\player.gd
+echo @export var velocidade := 7.0 >> WHG-GTA\scripts\player.gd
+echo var vida := 100 >> WHG-GTA\scripts\player.gd
+echo var dinheiro := 0 >> WHG-GTA\scripts\player.gd
+echo var fase := "A" >> WHG-GTA\scripts\player.gd
+echo func _physics_process(delta): >> WHG-GTA\scripts\player.gd
+echo     var dir = Vector3.ZERO >> WHG-GTA\scripts\player.gd
+echo     if Input.is_action_pressed("ui_right"): dir.x += 1 >> WHG-GTA\scripts\player.gd
+echo     if Input.is_action_pressed("ui_left"): dir.x -= 1 >> WHG-GTA\scripts\player.gd
+echo     if Input.is_action_pressed("ui_up"): dir.z -= 1 >> WHG-GTA\scripts\player.gd
+echo     if Input.is_action_pressed("ui_down"): dir.z += 1 >> WHG-GTA\scripts\player.gd
+echo     velocity.x = dir.x * velocidade >> WHG-GTA\scripts\player.gd
+echo     velocity.z = dir.z * velocidade >> WHG-GTA\scripts\player.gd
+echo     if not is_on_floor(): velocity.y -= 14 * delta >> WHG-GTA\scripts\player.gd
+echo     if Input.is_action_just_pressed("ui_accept") and is_on_floor(): velocity.y = 6.0 >> WHG-GTA\scripts\player.gd
+echo     move_and_slide() >> WHG-GTA\scripts\player.gd
+echo func pegar_caixa(classe: String): >> WHG-GTA\scripts\player.gd
+echo     if classe == fase: >> WHG-GTA\scripts\player.gd
+echo         dinheiro += 100 >> WHG-GTA\scripts\player.gd
+echo         print("Pegou caixa ", classe) >> WHG-GTA\scripts\player.gd
+echo     else: >> WHG-GTA\scripts\player.gd
+echo         print("ORDEM ERRADA! Era ", fase) >> WHG-GTA\scripts\player.gd
+
+echo extends VehicleBody3D > WHG-GTA\scripts\carro.gd
+echo func _physics_process(delta): >> WHG-GTA\scripts\carro.gd
+echo     var acc = 0.0 >> WHG-GTA\scripts\carro.gd
+echo     if Input.is_action_pressed("ui_up"): acc = 500.0 >> WHG-GTA\scripts\carro.gd
+echo     if Input.is_action_pressed("ui_down"): acc = -250.0 >> WHG-GTA\scripts\carro.gd
+echo     var dir = 0.0 >> WHG-GTA\scripts\carro.gd
+echo     if Input.is_action_pressed("ui_left"): dir = 0.55 >> WHG-GTA\scripts\carro.gd
+echo     if Input.is_action_pressed("ui_right"): dir = -0.55 >> WHG-GTA\scripts\carro.gd
+echo     engine_force = acc >> WHG-GTA\scripts\carro.gd
+echo     steering = dir >> WHG-GTA\scripts\carro.gd
+
+echo extends Node3D > WHG-GTA\scripts\game.gd
+echo @onready var player = $Player >> WHG-GTA\scripts\game.gd
+echo @onready var carro = $Carro >> WHG-GTA\scripts\game.gd
+echo var modo := "carro" >> WHG-GTA\scripts\game.gd
+echo func _ready(): >> WHG-GTA\scripts\game.gd
+echo     player.visible = false >> WHG-GTA\scripts\game.gd
+echo     print("FASE 1: Dirija! Aperte C para descer") >> WHG-GTA\scripts\game.gd
+
+echo Projeto criado com sucesso!
+echo Agora abra o Godot e importe a pasta WHG-GTA
+pause
